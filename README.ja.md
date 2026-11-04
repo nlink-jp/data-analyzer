@@ -108,6 +108,8 @@ cat result.json | data-analyzer compile -
 
 設定の読み込み順序：デフォルト値 → 設定ファイル → 環境変数 → CLIフラグ
 
+設定ファイルにある知らないキー（打ち間違いなど）は黙って無視せず、そのキー名を示してエラーにします。
+
 | 変数 | デフォルト | 説明 |
 |------|-----------|------|
 | `DATA_ANALYZER_API_ENDPOINT` | `http://localhost:1234/v1` | OpenAI互換APIエンドポイント |

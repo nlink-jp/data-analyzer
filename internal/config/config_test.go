@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -72,6 +73,21 @@ temp_dir = "/tmp/test"
 	}
 	if cfg.Job.TempDir != "/tmp/test" {
 		t.Errorf("temp_dir = %q, want %q", cfg.Job.TempDir, "/tmp/test")
+	}
+}
+
+// A key the config does not know — a typo, or a setting from another tool —
+// is refused with its name rather than silently ignored, so a setting that
+// seems to do nothing cannot be one that was never read.
+func TestLoadRefusesUnknownKeys(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "config.toml")
+	body := "[api]\nmodel = \"m\"\n\n[resilience]\nmax_retires = 3\n"
+	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	_, err := Load(path)
+	if err == nil || !strings.Contains(err.Error(), "resilience.max_retires") {
+		t.Fatalf("Load = %v, want an error naming resilience.max_retires", err)
 	}
 }
 

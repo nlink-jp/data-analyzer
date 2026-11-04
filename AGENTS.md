@@ -70,7 +70,7 @@ Settings loaded: defaults → `~/.config/data-analyzer/config.toml` → env vars
 ## Key dependencies
 
 - `github.com/spf13/cobra` — CLI framework
-- `github.com/BurntSushi/toml` — TOML config parsing
+- `github.com/nlink-jp/toml` — TOML config parsing (strict: an unknown key is an error)
 - `github.com/nlink-jp/nlk` — guard, backoff, strip, jsonfix, validate
 
 ## Resilience

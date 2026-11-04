@@ -108,6 +108,8 @@ cat result.json | data-analyzer compile -
 ## Configuration
 
 Settings are loaded in order: defaults → config file → env vars → CLI flags.
+A key the config file does not know — a typo, say — is an error that names
+it, not a setting silently ignored.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
