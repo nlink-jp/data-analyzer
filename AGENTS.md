@@ -12,6 +12,7 @@ Part of util-series.
 make build        # → dist/data-analyzer
 make test         # go test ./...
 make build-all    # cross-compile 5 platforms + zip
+make vuln            # govulncheck over the build; `make package` runs it first and stops on a finding
 make verify-release  # gate: notarized, fresh, runs at this version, clean linux archives (run before upload)
 make clean        # rm -rf dist/
 ```
