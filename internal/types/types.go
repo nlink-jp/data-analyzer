@@ -43,7 +43,7 @@ type WindowState struct {
 	WindowIndex  int       `json:"window_index"`
 	RecordOffset int       `json:"record_offset"` // Next record to process
 	Summary      string    `json:"summary"`       // Running summary
-	Findings     []Finding `json:"findings"`       // Accumulated findings
+	Findings     []Finding `json:"findings"`      // Accumulated findings
 	TotalRecords int       `json:"total_records"`
 	ProcessedAt  time.Time `json:"processed_at"`
 }

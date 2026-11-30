@@ -22,11 +22,11 @@ import (
 )
 
 var (
-	flagParams  string
-	flagResume  string
-	flagOutput  string
-	flagModel   string
-	flagLang    string
+	flagParams string
+	flagResume string
+	flagOutput string
+	flagModel  string
+	flagLang   string
 )
 
 func newAnalyzeCmd() *cobra.Command {

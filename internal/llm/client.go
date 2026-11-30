@@ -24,10 +24,10 @@ type Client interface {
 
 // ClientConfig holds retry and health-check settings.
 type ClientConfig struct {
-	MaxRetries             int           // max retry attempts (default: 10)
-	MaxBackoff             time.Duration // max backoff duration (default: 120s)
-	HealthCheckInterval    time.Duration // polling interval for model readiness (default: 10s)
-	HealthCheckTimeout     time.Duration // max wait for model readiness (default: 300s)
+	MaxRetries          int           // max retry attempts (default: 10)
+	MaxBackoff          time.Duration // max backoff duration (default: 120s)
+	HealthCheckInterval time.Duration // polling interval for model readiness (default: 10s)
+	HealthCheckTimeout  time.Duration // max wait for model readiness (default: 300s)
 }
 
 // DefaultClientConfig returns sensible defaults for local LLM backends.

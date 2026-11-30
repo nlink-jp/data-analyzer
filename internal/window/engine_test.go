@@ -420,9 +420,9 @@ func TestVerifyCitationsMultipleMixed(t *testing.T) {
 		{
 			ID: "F-001",
 			Citations: []types.Citation{
-				{RecordIndex: 1, Excerpt: json.RawMessage(`{"x":1}`)},    // correct
-				{RecordIndex: 2, Excerpt: json.RawMessage(`{"x":99}`)},   // mismatch
-				{RecordIndex: 100, Excerpt: json.RawMessage(`{"x":1}`)},  // out of range
+				{RecordIndex: 1, Excerpt: json.RawMessage(`{"x":1}`)},   // correct
+				{RecordIndex: 2, Excerpt: json.RawMessage(`{"x":99}`)},  // mismatch
+				{RecordIndex: 100, Excerpt: json.RawMessage(`{"x":1}`)}, // out of range
 			},
 		},
 	}

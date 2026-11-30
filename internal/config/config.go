@@ -22,9 +22,9 @@ type Config struct {
 // ResilienceConfig holds retry and health-check settings for LLM backend resilience.
 type ResilienceConfig struct {
 	MaxRetries             int `toml:"max_retries"`               // max retry attempts per LLM call (default: 10)
-	MaxBackoffSec          int `toml:"max_backoff_sec"`            // max backoff duration in seconds (default: 120)
-	HealthCheckIntervalSec int `toml:"health_check_interval_sec"`  // polling interval for model readiness (default: 10)
-	HealthCheckTimeoutSec  int `toml:"health_check_timeout_sec"`   // max wait for model to become ready (default: 300)
+	MaxBackoffSec          int `toml:"max_backoff_sec"`           // max backoff duration in seconds (default: 120)
+	HealthCheckIntervalSec int `toml:"health_check_interval_sec"` // polling interval for model readiness (default: 10)
+	HealthCheckTimeoutSec  int `toml:"health_check_timeout_sec"`  // max wait for model to become ready (default: 300)
 }
 
 // TuningConfig holds advanced tuning parameters for token estimation and memory layout.
@@ -32,15 +32,15 @@ type ResilienceConfig struct {
 type TuningConfig struct {
 	// Token estimation coefficients
 	CJKTokenRatio   float64 `toml:"cjk_token_ratio"`   // tokens per CJK character (default: 2.0)
-	ASCIITokenRatio float64 `toml:"ascii_token_ratio"`  // tokens per ASCII word (default: 1.3)
-	CharsPerToken   int     `toml:"chars_per_token"`    // chars per token for char-based estimate (default: 4)
+	ASCIITokenRatio float64 `toml:"ascii_token_ratio"` // tokens per ASCII word (default: 1.3)
+	CharsPerToken   int     `toml:"chars_per_token"`   // chars per token for char-based estimate (default: 4)
 
 	// Memory map reserves (in tokens)
-	SystemReserve   int `toml:"system_reserve"`    // tokens reserved for system prompt (default: 2000)
-	ResponseReserve int `toml:"response_reserve"`  // tokens reserved for LLM response (default: 5000)
-	MaxSummary      int `toml:"max_summary"`       // max tokens for running summary (default: 15000)
+	SystemReserve   int `toml:"system_reserve"`      // tokens reserved for system prompt (default: 2000)
+	ResponseReserve int `toml:"response_reserve"`    // tokens reserved for LLM response (default: 5000)
+	MaxSummary      int `toml:"max_summary"`         // max tokens for running summary (default: 15000)
 	MaxFindings     int `toml:"max_findings_budget"` // max tokens for findings in context (default: 20000)
-	MinRawData      int `toml:"min_raw_data"`      // minimum tokens for RAW data per window (default: 10000)
+	MinRawData      int `toml:"min_raw_data"`        // minimum tokens for RAW data per window (default: 10000)
 }
 
 // APIConfig holds LLM API settings.

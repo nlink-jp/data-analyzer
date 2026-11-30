@@ -32,8 +32,8 @@ func TestEstimate(t *testing.T) {
 			wantMin: 17, wantMax: 40,
 		},
 		{
-			name: "json with cjk",
-			text: `{"user":"田中","action":"ログイン"}`,
+			name:    "json with cjk",
+			text:    `{"user":"田中","action":"ログイン"}`,
 			wantMin: 10, wantMax: 35,
 		},
 	}
