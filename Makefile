@@ -17,7 +17,7 @@ PLATFORMS := darwin/arm64 linux/amd64 linux/arm64 windows/amd64
 
 build:
 	@mkdir -p dist
-	go build -ldflags "$(LDFLAGS)" -o dist/$(BINARY) .
+	go build -trimpath -ldflags "$(LDFLAGS)" -o dist/$(BINARY) .
 	@scripts/codesign-darwin.sh dist/$(BINARY) "$(CODESIGN_IDENTITY)"
 
 build-all:
@@ -28,7 +28,7 @@ build-all:
 		ext=""; \
 		if [ "$$os" = "windows" ]; then ext=".exe"; fi; \
 		echo "Building $$os/$$arch..."; \
-		GOOS=$$os GOARCH=$$arch go build -ldflags "$(LDFLAGS)" \
+		GOOS=$$os GOARCH=$$arch go build -trimpath -ldflags "$(LDFLAGS)" \
 			-o dist/$(BINARY)-$$os-$$arch$$ext . || exit 1; \
 		scripts/codesign-darwin.sh "dist/$(BINARY)-$$os-$$arch$$ext" "$(CODESIGN_IDENTITY)" "$(BINARY)"; \
 	done
@@ -105,6 +105,7 @@ verify-release:
 		if [ "$$got" != "$$want" ]; then \
 			echo "verify-release: FAIL — $$f holds $$got; expected $$want"; exit 1; fi; \
 	done
+	@scripts/verify-build-paths.py "dist" "$(VERSION)"
 	@echo "verify-release: OK ($(VERSION), notarized, unpacks, runs, reports its version, clean linux archives)"
 
 test:
