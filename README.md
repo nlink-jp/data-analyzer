@@ -18,7 +18,7 @@ context window limitations — no Map-Reduce information loss.
 
 ## Requirements
 
-- Go 1.23+
+- Go 1.27.5+
 - Local LLM with OpenAI-compatible API (e.g., [LM Studio](https://lmstudio.ai/))
 - Recommended model: `google/gemma-4-26b-a4b` (Think OFF)
 

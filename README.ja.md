@@ -17,7 +17,7 @@
 
 ## 必要環境
 
-- Go 1.23+
+- Go 1.27.5+
 - OpenAI互換APIを持つローカルLLM（例：[LM Studio](https://lmstudio.ai/)）
 - 推奨モデル：`google/gemma-4-26b-a4b`（Think OFF）
 
